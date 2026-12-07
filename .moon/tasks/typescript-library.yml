@@ -1,0 +1,10 @@
+inheritedBy:
+  languages: 'typescript'
+  layers: 'library'
+
+tasks:
+  build:
+    command: ['tsc', '--build']
+    toolchain: 'javascript'
+    inputs: ['@group(sources)', '@group(configs)']
+    outputs: ['dist/', '*.tsbuildinfo']

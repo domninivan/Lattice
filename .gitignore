@@ -1,0 +1,50 @@
+# moonrepo
+.moon/cache/
+.moon/docker/
+
+# Node / pnpm
+node_modules/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+.pnpm-store/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Go
+server/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+coverage.html
+vendor/
+tmp/
+.air.toml.bak
+
+# Env & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDEs & OS
+.zed/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+*~
+.directory
+.Trash-*

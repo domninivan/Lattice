@@ -1,0 +1,16 @@
+inheritedBy:
+  languages: 'typescript'
+
+fileGroups:
+  sources:
+    - 'src/**/*'
+  configs:
+    - 'tsconfig.json'
+    - 'package.json'
+    - '/tsconfig.base.json'
+
+tasks:
+  typecheck:
+    command: ['tsc', '--noEmit']
+    toolchain: 'javascript'
+    inputs: ['@group(sources)', '@group(configs)']
