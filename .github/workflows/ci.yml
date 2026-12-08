@@ -37,6 +37,7 @@ jobs:
             Zlib,
             Python-2.0,
             BlueOak-1.0.0
+            LicenseRef-scancode-google-patent-license-golang
 
 
   security-and-build:
