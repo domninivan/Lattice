@@ -35,13 +35,9 @@ jobs:
             CC-BY-3.0,
             CC-BY-4.0,
             Zlib,
-            Python-2.0,
+            Python-2.0
           allow-dependencies-licenses: >
             pkg:golang/golang.org/x/sys
-          allow-gh-actions: >
-            actions/checkout,
-            actions/dependency-review-action,
-            moonrepo/setup-toolchain
 
 
   security-and-build:
