@@ -66,7 +66,7 @@ jobs:
 
       - name: Audit Go dependencies with govulncheck
         working-directory: server
-        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        run: go tool govulncheck ./...
 
       - name: Run moon CI
         run: moon ci

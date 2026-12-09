@@ -36,7 +36,7 @@
       "groupName": "Go toolchain"
     },
     {
-      "description": "Automerge non-major devDependency patch updates after CI passes",
+      "description": "Raise PRs for non-major devDependency patch updates",
       "matchDepTypes": [
         "devDependencies"
       ],
