@@ -1,0 +1,12 @@
+javascript:
+  packageManager: 'pnpm'
+  syncProjectWorkspaceDependencies: true
+
+node: {}
+pnpm: {}
+
+typescript:
+  syncProjectReferences: true
+  syncProjectReferencesToPaths: true
+
+go: {}

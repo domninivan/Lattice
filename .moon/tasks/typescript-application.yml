@@ -1,0 +1,11 @@
+inheritedBy:
+  languages: 'typescript'
+  layers: 'application'
+
+tasks:
+  dev:
+    command: ['vite']
+    toolchain: 'javascript'
+    preset: 'server'
+    deps:
+      - '^:build'
