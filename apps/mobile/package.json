@@ -1,0 +1,17 @@
+{
+  "name": "@lattice/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "main": "index.ts",
+  "dependencies": {
+    "@lattice/client-core": "workspace:*",
+    "expo": "~58.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "~6.0.3"
+  }
+}

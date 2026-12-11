@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-native",
+    "lib": [
+      "ES2023"
+    ],
+    "paths": {
+      "@lattice/client-core": [
+        "../../packages/client-core/src/index.ts"
+      ],
+      "@lattice/client-core/*": [
+        "../../packages/client-core/src/*"
+      ]
+    }
+  },
+  "include": [
+    "App.tsx",
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../packages/client-core"
+    }
+  ]
+}
