@@ -31,12 +31,17 @@ jobs:
             ISC,
             0BSD,
             Unlicense,
+            BlueOak-1.0.0,
+            MPL-2.0,
             CC0-1.0,
             CC-BY-3.0,
             CC-BY-4.0,
             Zlib,
-            Python-2.0
+            Python-2.0,
+            LicenseRef-scancode-public-domain,
+            LicenseRef-scancode-unicode
           allow-dependencies-licenses: >
+            pkg:npm/%40lattice/client-core,
             pkg:golang/golang.org/x/sys,
             pkg:golang/golang.org/x/tools,
             pkg:golang/golang.org/x/mod,
