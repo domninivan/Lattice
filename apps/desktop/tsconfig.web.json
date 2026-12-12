@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@lattice/client-core": ["../../packages/client-core/src/index.ts"],
+      "@lattice/client-core/*": ["../../packages/client-core/src/*"],
+      "@renderer/*": ["./src/renderer/src/*"]
+    }
+  },
+  "include": ["src/renderer/src/**/*", "src/preload/index.d.ts"],
+  "references": [{ "path": "../../packages/client-core" }]
+}

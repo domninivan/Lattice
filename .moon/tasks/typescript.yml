@@ -14,3 +14,5 @@ tasks:
     command: ['tsc', '--noEmit']
     toolchain: 'javascript'
     inputs: ['@group(sources)', '@group(configs)']
+    deps:
+          - '^:build'

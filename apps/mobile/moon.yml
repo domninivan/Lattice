@@ -1,0 +1,17 @@
+language: 'typescript'
+stack: 'frontend'
+layer: 'application'
+
+fileGroups:
+  sources:
+    - 'App.tsx'
+    - 'index.ts'
+    - 'src/**/*'
+
+tasks:
+  dev:
+    command: ['expo', 'start']
+    toolchain: 'javascript'
+    preset: 'server'
+    deps:
+      - '^:build'

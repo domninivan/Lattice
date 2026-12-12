@@ -1,11 +1,13 @@
 module github.com/domninivan/Lattice/server
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	github.com/air-verse/air
 	golang.org/x/vuln/cmd/govulncheck
 )
+
+require github.com/go-chi/chi/v5 v5.5.0
 
 require (
 	dario.cat/mergo v1.0.2 // indirect
