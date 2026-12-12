@@ -6,4 +6,6 @@ tasks:
   build:
     command: ['vite', 'build']
     toolchain: 'javascript'
+    deps:
+      - '^:build'
     outputs: ['dist/']
