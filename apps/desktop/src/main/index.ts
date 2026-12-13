@@ -12,9 +12,10 @@ function resolveWebEntry(): string {
   }
   if (!existsSync(WEB_DIST_INDEX)) {
     throw new Error(
-      `Не найдена сборка apps/web (${WEB_DIST_INDEX}). Сначала выполните сборку web: 'moon run apps/web:build'.`
+      `Web build output not found (${WEB_DIST_INDEX}). Build the web app first with 'moon run web:build'.`,
     );
   }
+
   return WEB_DIST_INDEX;
 }
 
