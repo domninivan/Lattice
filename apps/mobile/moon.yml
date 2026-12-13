@@ -6,6 +6,8 @@ fileGroups:
   sources:
     - 'App.tsx'
     - 'index.ts'
+    - 'uniwind-env.d.ts'
+    - 'global.css'
     - 'src/**/*'
 
 tasks:

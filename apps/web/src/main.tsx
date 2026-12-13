@@ -1,12 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { name as coreName } from '@lattice/client-core';
+import { name as coreName, useAppStore } from '@lattice/client-core';
+import './index.css';
 
 function App() {
+  const activeRoomId = useAppStore((s) => s.activeRoomId);
+
   return (
-    <main>
-      <h1>Lattice Web</h1>
+    <main className="p-6">
+      <h1 className="text-xl font-semibold">Lattice Web</h1>
       <p>Connected core: {coreName}</p>
+      <p>Active room: {activeRoomId ?? 'none'}</p>
     </main>
   );
 }

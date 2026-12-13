@@ -4,12 +4,6 @@
     {
       "path": "./tsconfig.node.json"
     },
-    {
-      "path": "./tsconfig.web.json"
-    },
-    {
-      "path": "../../packages/client-core"
-    }
   ],
   "compilerOptions": {
     "paths": {

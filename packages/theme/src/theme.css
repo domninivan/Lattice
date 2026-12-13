@@ -1,0 +1,72 @@
+:root {
+  --lattice-background: #ffffff;
+  --lattice-foreground: #0f172a;
+  --lattice-card: #f8fafc;
+  --lattice-card-foreground: #0f172a;
+  --lattice-primary: #1a2330;
+  --lattice-primary-foreground: #ffffff;
+  --lattice-secondary: #f1f5f9;
+  --lattice-secondary-foreground: #1a2330;
+  --lattice-muted: #f1f5f9;
+  --lattice-muted-foreground: #64748b;
+  --lattice-accent: #d4875a;
+  --lattice-accent-foreground: #1a2330;
+  --lattice-destructive: #dc2626;
+  --lattice-destructive-foreground: #ffffff;
+  --lattice-border: #e2e8f0;
+  --lattice-input: #e2e8f0;
+  --lattice-ring: #d4875a;
+  --lattice-radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lattice-background: #0b111d;
+    --lattice-foreground: #e2e8f0;
+    --lattice-card: #16202f;
+    --lattice-card-foreground: #e2e8f0;
+    --lattice-primary: #d4875a;
+    --lattice-primary-foreground: #101725;
+    --lattice-secondary: #1e293b;
+    --lattice-secondary-foreground: #e2e8f0;
+    --lattice-muted: #1e293b;
+    --lattice-muted-foreground: #94a3b8;
+    --lattice-accent: #d4875a;
+    --lattice-accent-foreground: #101725;
+    --lattice-destructive: #ef4444;
+    --lattice-destructive-foreground: #ffffff;
+    --lattice-border: #243147;
+    --lattice-input: #243147;
+    --lattice-ring: #d4875a;
+  }
+}
+
+
+.dark {  }
+.light { }
+
+@theme inline {
+  --color-background: var(--lattice-background);
+  --color-foreground: var(--lattice-foreground);
+  --color-card: var(--lattice-card);
+  --color-card-foreground: var(--lattice-card-foreground);
+  --color-primary: var(--lattice-primary);
+  --color-primary-foreground: var(--lattice-primary-foreground);
+  --color-secondary: var(--lattice-secondary);
+  --color-secondary-foreground: var(--lattice-secondary-foreground);
+  --color-muted: var(--lattice-muted);
+  --color-muted-foreground: var(--lattice-muted-foreground);
+  --color-accent: var(--lattice-accent);
+  --color-accent-foreground: var(--lattice-accent-foreground);
+  --color-destructive: var(--lattice-destructive);
+  --color-destructive-foreground: var(--lattice-destructive-foreground);
+  --color-border: var(--lattice-border);
+  --color-input: var(--lattice-input);
+  --color-ring: var(--lattice-ring);
+
+  --radius-lg: var(--lattice-radius);
+  --radius-md: calc(var(--lattice-radius) - 2px);
+  --radius-sm: calc(var(--lattice-radius) - 4px);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

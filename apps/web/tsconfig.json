@@ -3,6 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "jsx": "react-jsx",
+    "types": [
+      "vite/client"
+    ],
     "lib": [
       "ES2023",
       "DOM",
@@ -14,6 +17,9 @@
       ],
       "@lattice/client-core/*": [
         "../../packages/client-core/src/*"
+      ],
+      "@lattice/theme/*": [
+        "../../packages/theme/src/*"
       ]
     }
   },
@@ -24,6 +30,9 @@
   "references": [
     {
       "path": "../../packages/client-core"
+    },
+    {
+      "path": "../../packages/theme"
     }
   ]
 }

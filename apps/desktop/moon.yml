@@ -16,16 +16,18 @@ tasks:
     toolchain: 'javascript'
     preset: 'server'
     deps:
-      - '^:build'
+      - target: 'web:dev'
+        type: 'wait'
 
   build:
     command: ['electron-vite', 'build']
     toolchain: 'javascript'
     deps:
       - '^:build'
+      - 'web:build'
     outputs: ['out/']
 
   typecheck:
-    script: 'tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false'
+    script: 'tsc --noEmit -p tsconfig.node.json --composite false'
     toolchain: 'javascript'
     inputs: ['@group(sources)', '@group(configs)']

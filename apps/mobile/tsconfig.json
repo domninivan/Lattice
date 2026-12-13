@@ -12,16 +12,24 @@
       ],
       "@lattice/client-core/*": [
         "../../packages/client-core/src/*"
+      ],
+      "@lattice/theme/*": [
+        "../../packages/theme/src/*"
       ]
     }
   },
   "include": [
     "App.tsx",
-    "src"
+    "src",
+    "uniwind-env.d.ts",
+    "uniwind-types.d.ts"
   ],
   "references": [
     {
       "path": "../../packages/client-core"
+    },
+    {
+      "path": "../../packages/theme"
     }
   ]
 }

@@ -6,12 +6,15 @@
   "main": "index.ts",
   "dependencies": {
     "@lattice/client-core": "workspace:*",
+    "@lattice/theme": "workspace:*",
     "expo": "~58.1.0",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-native": "0.88.2",
+    "uniwind": "^1.14.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2"
   }
 }

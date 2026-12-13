@@ -1,25 +1,16 @@
 import type { JSX } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { name as coreName } from '@lattice/client-core';
+import { Text, View } from 'react-native';
+import { name as coreName, useAppStore } from '@lattice/client-core';
+import './global.css';
 
 export default function App(): JSX.Element {
+  const activeRoomId = useAppStore((s) => s.activeRoomId);
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Lattice Mobile</Text>
+    <View className="flex-1 items-center justify-center p-6">
+      <Text className="mb-2 text-xl font-semibold">Lattice Mobile</Text>
       <Text>Connected core: {coreName}</Text>
+      <Text>Active room: {activeRoomId ?? 'none'}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-});
