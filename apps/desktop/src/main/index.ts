@@ -11,7 +11,7 @@ function resolveWebEntry(): string {
   }
   if (!existsSync(WEB_DIST_INDEX)) {
     throw new Error(
-      `Web build output not found (${WEB_DIST_INDEX}). Build the web app first with 'moon run web:build'.`,
+      `Web build output not found (${WEB_DIST_INDEX}). Build the web app first with 'moon run web:build'.`
     );
   }
 
