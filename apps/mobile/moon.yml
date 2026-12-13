@@ -9,6 +9,8 @@ fileGroups:
     - 'uniwind-env.d.ts'
     - 'global.css'
     - 'src/**/*'
+    - 'components/**/*'
+    - 'lib/**/*'
 
 tasks:
   dev:

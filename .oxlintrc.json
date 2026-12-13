@@ -1,0 +1,83 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "react",
+    "unicorn",
+    "import",
+    "jsx-a11y",
+    "promise",
+    "node",
+    "oxc"
+  ],
+  "jsPlugins": [
+    "@tanstack/eslint-plugin-query",
+    "eslint-plugin-zod",
+    "oxlint-plugin-boundaries"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "settings": {
+    "better-tailwindcss": {
+      "entryPoint": "./packages/theme/src/theme.css",
+      "callees": ["cva", "cn"]
+    },
+    "boundaries": {
+      "elements": [
+        { "type": "app", "pattern": "apps/*" },
+        { "type": "package", "pattern": "packages/*" }
+      ],
+      "rules": [
+        { "from": "app", "allow": ["package"] },
+        { "from": "package", "allow": ["package"] }
+      ]
+    }
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "warn",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+
+    "@tanstack/query/exhaustive-deps": "error",
+    "@tanstack/query/no-rest-destructuring": "warn",
+    "@tanstack/query/stable-query-client": "error",
+
+    "zod/no-any-schema": "error",
+    "zod/prefer-enum-over-literal-union": "warn",
+    "zod/no-duplicate-union-members": "error",
+    "zod/no-throw-in-refine": "error",
+    "zod/no-optional-and-default-together": "warn",
+
+    "boundaries/element-types": "error"
+  },
+  "overrides": [
+    {
+      "files": ["apps/web/**/*", "apps/mobile/**/*"],
+      "jsPlugins": ["eslint-plugin-better-tailwindcss"],
+      "rules": {
+        "better-tailwindcss/no-duplicate-classes": "warn",
+        "better-tailwindcss/no-conflicting-classes": "error",
+        "better-tailwindcss/no-unnecessary-whitespace": "warn"
+      }
+    },
+    {
+      "files": ["apps/mobile/**/*"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/no-autofocus": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist",
+    "out",
+    "build",
+    ".expo",
+    ".moon",
+    "node_modules",
+    "**/uniwind-types.d.ts"
+  ]
+}

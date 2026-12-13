@@ -20,6 +20,11 @@
   "packageManager": "pnpm@12.25.1",
   "type": "module",
   "devDependencies": {
+    "@tanstack/eslint-plugin-query": "^5.108.7",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "eslint-plugin-zod": "^5.5.0",
+    "oxlint": "^1.97.0",
+    "oxlint-plugin-boundaries": "^0.2.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1"
   }

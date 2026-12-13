@@ -1,9 +1,8 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, shell } from 'electron';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const WEB_DEV_URL = process.env['LATTICE_WEB_URL'] ?? 'http://localhost:5173';
-
 const WEB_DIST_INDEX = join(__dirname, '../../../web/dist/index.html');
 
 function resolveWebEntry(): string {
@@ -25,7 +24,25 @@ function createWindow() {
     height: 800,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      webSecurity: true,
     },
+  });
+
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://') || url.startsWith('http://')) {
+      void shell.openExternal(url);
+    }
+    return { action: 'deny' };
+  });
+
+  win.webContents.on('will-navigate', (event, url) => {
+    const allowedOrigin = new URL(WEB_DEV_URL).origin;
+    if (!url.startsWith('file://') && new URL(url).origin !== allowedOrigin) {
+      event.preventDefault();
+    }
   });
 
   const entry = resolveWebEntry();
