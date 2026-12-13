@@ -6,7 +6,6 @@ fileGroups:
   configs:
     - 'tsconfig.json'
     - 'tsconfig.node.json'
-    - 'tsconfig.web.json'
     - 'package.json'
     - '/tsconfig.base.json'
 

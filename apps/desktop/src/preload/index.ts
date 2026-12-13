@@ -1,7 +1,8 @@
-import { contextBridge } from 'electron'
+import { contextBridge } from 'electron';
+import type { DesktopAPI, DesktopPlatform } from '@lattice/desktop-bridge';
 
-export type DesktopAPI = { platform: NodeJS.Platform }
+const api: DesktopAPI = {
+  platform: process.platform as DesktopPlatform,
+};
 
-const api: DesktopAPI = { platform: process.platform }
-
-contextBridge.exposeInMainWorld('latticeDesktop', api)
+contextBridge.exposeInMainWorld('latticeDesktop', api);

@@ -17,5 +17,9 @@
     }
   },
   "packageManager": "pnpm@12.25.1",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
 }

@@ -4,6 +4,9 @@
     {
       "path": "./tsconfig.node.json"
     },
+    {
+      "path": "../../packages/desktop-bridge"
+    }
   ],
   "compilerOptions": {
     "paths": {
@@ -12,6 +15,12 @@
       ],
       "@lattice/client-core/*": [
         "../../packages/client-core/src/*"
+      ],
+      "@lattice/desktop-bridge": [
+        "../../packages/desktop-bridge/src/index.ts"
+      ],
+      "@lattice/desktop-bridge/*": [
+        "../../packages/desktop-bridge/src/*"
       ]
     }
   }
