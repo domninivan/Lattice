@@ -42,6 +42,8 @@ jobs:
             LicenseRef-scancode-unicode
           allow-dependencies-licenses: >
             pkg:npm/%40lattice/client-core,
+            pkg:npm/%40lattice/theme,
+            pkg:npm/%40lattice/desktop-bridge,
             pkg:golang/golang.org/x/sys,
             pkg:golang/golang.org/x/tools,
             pkg:golang/golang.org/x/mod,
