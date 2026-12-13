@@ -1,48 +1,30 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    ":dependencyDashboard"
-  ],
+  "extends": ["config:recommended", ":dependencyDashboard"],
   "timezone": "Europe/Moscow",
-  "schedule": [
-    "before 08:00 on monday"
-  ],
+  "schedule": ["before 08:00 on monday"],
   "minimumReleaseAge": "15 days",
-  "postUpdateOptions": [
-      "gomodTidy"
-    ],
+  "postUpdateOptions": ["gomodTidy"],
   "vulnerabilityAlerts": {
     "enabled": true,
     "minimumReleaseAge": "0 days",
-    "labels": [
-      "security"
-    ]
+    "labels": ["security"]
   },
   "packageRules": [
     {
       "description": "Group pnpm updates across .prototools and package.json",
-      "matchPackageNames": [
-        "pnpm"
-      ],
+      "matchPackageNames": ["pnpm"],
       "groupName": "pnpm toolchain"
     },
     {
       "description": "Group Go updates across .prototools and server/go.mod",
-      "matchPackageNames": [
-        "go",
-        "golang"
-      ],
+      "matchPackageNames": ["go", "golang"],
       "groupName": "Go toolchain"
     },
     {
       "description": "Raise PRs for non-major devDependency patch updates",
-      "matchDepTypes": [
-        "devDependencies"
-      ],
-      "matchUpdateTypes": [
-        "patch"
-      ],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch"],
       "automerge": false
     }
   ]

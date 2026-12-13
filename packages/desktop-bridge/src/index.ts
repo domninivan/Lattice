@@ -1,4 +1,5 @@
-export type DesktopPlatform = 'aix' | 'darwin' | 'freebsd' | 'linux' | 'openbsd' | 'sunos' | 'win32';
+export type DesktopPlatform =
+  'aix' | 'darwin' | 'freebsd' | 'linux' | 'openbsd' | 'sunos' | 'win32';
 
 export const IPC_CHANNELS = {
   WINDOW_MINIMIZE: 'window:minimize',
@@ -12,6 +13,8 @@ export interface DesktopAPI {
 }
 
 export const getDesktopAPI = (): DesktopAPI | undefined =>
-  typeof window !== 'undefined' ? (window as { latticeDesktop?: DesktopAPI }).latticeDesktop : undefined;
+  typeof window !== 'undefined'
+    ? (window as { latticeDesktop?: DesktopAPI }).latticeDesktop
+    : undefined;
 
 export const isDesktop = (): boolean => getDesktopAPI() !== undefined;

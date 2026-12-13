@@ -7,7 +7,7 @@ export default function App(): JSX.Element {
   const activeRoomId = useAppStore((s) => s.activeRoomId);
 
   return (
-    <View className="flex-1 items-center justify-center p-6">
+    <View className="p-6 flex-1 items-center justify-center">
       <Text className="mb-2 text-xl font-semibold">Lattice Mobile</Text>
       <Text>Connected core: {coreName}</Text>
       <Text>Active room: {activeRoomId ?? 'none'}</Text>
