@@ -1,0 +1,11 @@
+language: 'typescript'
+stack: 'frontend'
+layer: 'application'
+
+tasks:
+  build:
+    command: ['vite', 'build']
+    toolchain: 'javascript'
+    deps:
+      - '^:build'
+    outputs: ['dist/']

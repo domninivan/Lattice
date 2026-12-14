@@ -1,14 +1,24 @@
 {
   "name": "Lattice",
   "version": "1.0.0",
-  "description": "",
   "private": true,
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "",
   "keywords": [],
-  "author": "",
   "license": "AGPL-3.0-only",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "format": "moon run :format",
+    "format:check": "moon run :format-check"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-plugin-query": "^5.108.7",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "eslint-plugin-zod": "^5.5.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-plugin-boundaries": "^0.2.0"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -16,6 +26,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.25.1",
-  "type": "module"
+  "packageManager": "pnpm@12.25.1"
 }

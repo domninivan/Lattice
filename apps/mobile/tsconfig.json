@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-native",
+    "lib": ["ES2023"],
+    "paths": {
+      "@/*": ["./*"],
+      "@lattice/client-core": ["../../packages/client-core/src/index.ts"],
+      "@lattice/client-core/*": ["../../packages/client-core/src/*"],
+      "@lattice/theme/*": ["../../packages/theme/src/*"]
+    }
+  },
+  "include": ["App.tsx", "src", "components", "lib", "uniwind-env.d.ts", "uniwind-types.d.ts"],
+  "references": [
+    {
+      "path": "../../packages/client-core"
+    },
+    {
+      "path": "../../packages/theme"
+    }
+  ]
+}

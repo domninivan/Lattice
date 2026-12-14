@@ -1,0 +1,8 @@
+tasks:
+  format:
+    script: 'gofmt -w .'
+    preset: 'utility'
+
+  format-check:
+    script: 'test -z "$(gofmt -l .)"'
+    inputs: ['**/*.go']

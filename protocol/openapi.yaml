@@ -1,0 +1,5 @@
+openapi: 3.2.1
+info:
+  title: Lattice API
+  version: 0.1.0
+paths: {}

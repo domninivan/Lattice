@@ -6,6 +6,8 @@
 node_modules/
 dist/
 build/
+out/
+.expo/
 .turbo/
 *.tsbuildinfo
 .pnpm-store/

@@ -1,0 +1,21 @@
+language: 'typescript'
+stack: 'frontend'
+layer: 'application'
+
+fileGroups:
+  sources:
+    - 'App.tsx'
+    - 'index.ts'
+    - 'uniwind-env.d.ts'
+    - 'global.css'
+    - 'src/**/*'
+    - 'components/**/*'
+    - 'lib/**/*'
+
+tasks:
+  dev:
+    command: ['expo', 'start']
+    toolchain: 'javascript'
+    preset: 'server'
+    deps:
+      - '^:build'

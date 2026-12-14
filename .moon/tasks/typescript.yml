@@ -8,9 +8,17 @@ fileGroups:
     - 'tsconfig.json'
     - 'package.json'
     - '/tsconfig.base.json'
+    - '/.oxlintrc.json'
 
 tasks:
   typecheck:
     command: ['tsc', '--noEmit']
+    toolchain: 'javascript'
+    inputs: ['@group(sources)', '@group(configs)']
+    deps:
+          - '^:build'
+
+  lint:
+    command: ['oxlint', '--config', '$workspaceRoot/.oxlintrc.json', '.']
     toolchain: 'javascript'
     inputs: ['@group(sources)', '@group(configs)']

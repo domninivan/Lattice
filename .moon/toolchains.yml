@@ -6,6 +6,8 @@ node: {}
 pnpm: {}
 
 typescript:
+  rootConfigFileName: 'tsconfig.base.json'
+  createMissingConfig: false
   syncProjectReferences: true
   syncProjectReferencesToPaths: true
 

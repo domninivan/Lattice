@@ -1,0 +1,29 @@
+# Форматирование — только для JS/TS-проектов (сервер получает go.yml).
+inheritedBy:
+  languages: ['javascript', 'typescript']
+
+tasks:
+  format:
+    command: ['oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '.']
+    toolchain: 'javascript'
+    preset: 'utility'
+
+  format-check:
+    command: ['oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '--check', '.']
+    toolchain: 'javascript'
+    inputs:
+      - '**/*'
+      - '!**/node_modules/**'
+      - '!**/dist/**'
+      - '!**/build/**'
+      - '!**/out/**'
+      - '!**/.expo/**'
+      - '!**/.moon/**'
+      - '!**/pnpm-lock.yaml'
+      - '!**/*.tsbuildinfo'
+      - '!server/**'
+      - '!apps/**'
+      - '!packages/**'
+      - '!protocol/**'
+      - '!apps/mobile/uniwind-types.d.ts'
+      - '/.oxfmtrc.json'

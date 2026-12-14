@@ -15,5 +15,28 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true
-  }
+  },
+  "references": [
+    {
+      "path": "."
+    },
+    {
+      "path": "./apps/desktop"
+    },
+    {
+      "path": "./apps/mobile"
+    },
+    {
+      "path": "./apps/web"
+    },
+    {
+      "path": "./packages/client-core"
+    },
+    {
+      "path": "./packages/desktop-bridge"
+    },
+    {
+      "path": "./packages/theme"
+    }
+  ]
 }
