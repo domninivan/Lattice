@@ -72,7 +72,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check code formatting
-        run: pnpm format:check
+        run: moon ci :format-check
 
       - name: Audit JS dependencies (block on high/critical)
         run: pnpm audit --audit-level=high

@@ -1,5 +1,11 @@
 export type DesktopPlatform =
-  'aix' | 'darwin' | 'freebsd' | 'linux' | 'openbsd' | 'sunos' | 'win32';
+  | 'aix'
+  | 'darwin'
+  | 'freebsd'
+  | 'linux'
+  | 'openbsd'
+  | 'sunos'
+  | 'win32';
 
 export const IPC_CHANNELS = {
   WINDOW_MINIMIZE: 'window:minimize',

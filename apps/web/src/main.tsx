@@ -1,6 +1,7 @@
+import { name as coreName, useAppStore } from '@lattice/client-core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { name as coreName, useAppStore } from '@lattice/client-core';
+
 import './index.css';
 
 function App() {

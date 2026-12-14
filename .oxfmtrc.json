@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "bracketSameLine": true,
+  "trailingComma": "es5",
+  "arrowParens": "always",
+  "sortPackageJson": true,
+  "sortImports": {
+    "groups": ["builtin", "external", "internal", ["parent", "sibling", "index"], "type"]
+  },
+  "sortTailwindcss": {
+    "stylesheet": "./packages/theme/src/theme.css",
+    "functions": ["clsx", "cn", "cva"]
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/build/**",
+    "**/out/**",
+    "**/.expo/**",
+    "**/.moon/**",
+    "**/node_modules/**",
+    "pnpm-lock.yaml",
+    "**/*.tsbuildinfo",
+    "apps/mobile/uniwind-types.d.ts",
+    "server/**",
+    "**/*.go",
+    "go.mod",
+    "go.sum",
+    "**/*.sql",
+    "**/*.sh"
+  ]
+}

@@ -1,6 +1,7 @@
-import type { JSX } from 'react';
-import { Text, View } from 'react-native';
 import { name as coreName, useAppStore } from '@lattice/client-core';
+import { Text, View } from 'react-native';
+
+import type { JSX } from 'react';
 import './global.css';
 
 export default function App(): JSX.Element {

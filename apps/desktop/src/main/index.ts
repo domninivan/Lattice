@@ -1,6 +1,7 @@
-import { app, BrowserWindow, shell } from 'electron';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { app, BrowserWindow, shell } from 'electron';
 
 const WEB_DEV_URL = process.env['LATTICE_WEB_URL'] ?? 'http://localhost:5173';
 const WEB_DIST_INDEX = join(__dirname, '../../../web/dist/index.html');
