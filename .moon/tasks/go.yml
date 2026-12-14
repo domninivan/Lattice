@@ -1,13 +1,8 @@
-inheritedBy:
-  languages: ['go']
-
 tasks:
   format:
     script: 'gofmt -w .'
-    options:
-      cache: false
+    preset: 'utility'
 
   format-check:
     script: 'test -z "$(gofmt -l .)"'
-    inputs:
-      - '**/*.go'
+    inputs: ['**/*.go']

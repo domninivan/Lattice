@@ -1,12 +1,15 @@
+# Форматирование — только для JS/TS-проектов (сервер получает go.yml).
+inheritedBy:
+  languages: ['javascript', 'typescript']
+
 tasks:
   format:
-    command: ['pnpm', 'exec', 'oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '.']
+    command: ['oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '.']
     toolchain: 'javascript'
-    options:
-      cache: false
+    preset: 'utility'
 
   format-check:
-    command: ['pnpm', 'exec', 'oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '--check', '.']
+    command: ['oxfmt', '--config', '$workspaceRoot/.oxfmtrc.json', '--no-error-on-unmatched-pattern', '--check', '.']
     toolchain: 'javascript'
     inputs:
       - '**/*'
