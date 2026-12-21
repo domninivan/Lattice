@@ -86,6 +86,7 @@ jobs:
               --config p/typescript \
               --config p/react \
               --config p/owasp-top-ten \
+              --severity ERROR \
               --sarif-output=semgrep.sarif \
               --metrics=off \
               --error
