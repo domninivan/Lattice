@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.moon/
+.expo/
+vendor/
+
+dist/
+build/
+out/
+server/bin/
+server/tmp/
+
+**/*.tsbuildinfo
+apps/mobile/uniwind-types.d.ts
+**/gen/**
+**/*.gen.go
+**/*.gen.ts

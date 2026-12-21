@@ -3,6 +3,9 @@ stack: 'frontend'
 layer: 'application'
 
 fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'electron.vite.config.ts'
   configs:
     - 'tsconfig.json'
     - 'tsconfig.node.json'
