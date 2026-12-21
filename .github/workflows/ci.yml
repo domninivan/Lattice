@@ -73,8 +73,30 @@ jobs:
         with:
           path: ${{ runner.temp }}/.semgrep
           key: semgrep-rules-${{ hashFiles('.github/workflows/ci.yml') }}
+      - name: Run Semgrep (All findings & SARIF)
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            -v "${{ runner.temp }}/.semgrep:/root/.semgrep" \
+            --workdir /src \
+            semgrep/semgrep \
+            semgrep scan \
+              --config p/golang \
+              --config p/typescript \
+              --config p/react \
+              --config p/owasp-top-ten \
+              --sarif-output=semgrep.sarif \
+              --metrics=off \
+              --error
 
-      - name: Run Semgrep
+      - name: Upload SARIF to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+      - name: Enforce blocking on ERROR severity
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
@@ -87,16 +109,8 @@ jobs:
               --config p/react \
               --config p/owasp-top-ten \
               --severity ERROR \
-              --sarif-output=semgrep.sarif \
               --metrics=off \
               --error
-
-      - name: Upload SARIF to GitHub Security
-        if: always()
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: semgrep.sarif
-          category: semgrep
 
   security-and-build:
     name: Security & Build
