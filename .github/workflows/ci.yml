@@ -61,9 +61,7 @@ jobs:
   semgrep:
     name: Semgrep SAST
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
-    if: (github.actor != 'renovate[bot]')
+    if: github.actor != 'renovate[bot]'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -73,24 +71,28 @@ jobs:
       - name: Cache Semgrep rules
         uses: actions/cache@v4
         with:
-          path: ~/.semgrep
+          path: ${{ runner.temp }}/.semgrep
           key: semgrep-rules-${{ hashFiles('.github/workflows/ci.yml') }}
 
       - name: Run Semgrep
         run: |
-          semgrep scan \
-            --config p/golang \
-            --config p/typescript \
-            --config p/react \
-            --config p/owasp-top-ten \
-            --sarif \
-            --output semgrep.sarif \
-            --metrics=off \
-            --error
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            -v "${{ runner.temp }}/.semgrep:/root/.semgrep" \
+            --workdir /src \
+            semgrep/semgrep \
+            semgrep scan \
+              --config p/golang \
+              --config p/typescript \
+              --config p/react \
+              --config p/owasp-top-ten \
+              --sarif-output=semgrep.sarif \
+              --metrics=off \
+              --error
 
       - name: Upload SARIF to GitHub Security
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: semgrep.sarif
           category: semgrep
