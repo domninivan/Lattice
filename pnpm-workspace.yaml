@@ -3,6 +3,3 @@ packages:
   - 'apps/*'
 allowBuilds:
   electron: true
-
-blockExoticSubdeps: true
-trustPolicy: no-downgrade
