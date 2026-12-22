@@ -1,5 +1,109 @@
 openapi: 3.2.1
 info:
   title: Lattice API
-  version: 0.1.0
-paths: {}
+  description: >
+    HTTP contract for the Lattice realtime workspace. The Go server implements
+    it; the web, desktop and mobile clients consume it. Changes to this file
+    are reviewed before any server or client code touches the wire format.
+  version: 0.2.0
+  license:
+    name: AGPL-3.0-only
+    identifier: AGPL-3.0-only
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+security: []
+tags:
+  - name: system
+    description: Service-level endpoints.
+  - name: rooms
+    description: Rooms are the top-level collaboration unit in Lattice.
+paths:
+  /health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Server liveness probe
+      responses:
+        '200':
+          description: Server is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '4XX':
+          $ref: '#/components/responses/ClientError'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /rooms:
+    get:
+      tags: [rooms]
+      operationId: listRooms
+      summary: List available rooms
+      responses:
+        '200':
+          description: Current rooms in creation order
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Room'
+        '4XX':
+          $ref: '#/components/responses/ClientError'
+        '500':
+          $ref: '#/components/responses/ServerError'
+components:
+  responses:
+    ClientError:
+      description: Malformed request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ServerError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+          description: Contract version the server implements.
+    Room:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+        topic:
+          type: string
+          maxLength: 256
+        memberCount:
+          type: integer
+          minimum: 0
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        message:
+          type: string
+          description: Human-readable description, safe to show.
+        details: {}

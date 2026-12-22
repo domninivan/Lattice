@@ -1,2 +1,11 @@
-layer: 'configuration'
-language: 'javascript'
+language: 'unknown'
+layer: 'library'
+
+tasks:
+  lint:
+    toolchain: 'go'
+    script: 'cd $workspaceRoot/tools && go tool vacuum lint -d $workspaceRoot/protocol/openapi.yaml'
+    inputs:
+      - 'openapi.yaml'
+      - '/tools/go.mod'
+      - '/tools/go.sum'

@@ -1,4 +1,3 @@
-# Форматирование — только для JS/TS-проектов (сервер получает go.yml).
 inheritedBy:
   languages: ['javascript', 'typescript']
 
