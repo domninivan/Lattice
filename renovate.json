@@ -4,9 +4,16 @@
   "timezone": "Europe/Moscow",
   "schedule": ["before 08:00 on monday"],
   "minimumReleaseAge": "15 days",
+  "minimumReleaseAgeExcludeSecurityUpdates": true,
+  "osvVulnerabilityAlerts": true,
   "postUpdateOptions": ["gomodTidy"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 08:00 on monday"]
+  },
   "vulnerabilityAlerts": {
     "enabled": true,
+    "schedule": ["at any time"],
     "minimumReleaseAge": "0 days",
     "labels": ["security"]
   },
