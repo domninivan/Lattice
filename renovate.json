@@ -3,7 +3,7 @@
   "extends": ["config:recommended", ":dependencyDashboard"],
   "timezone": "Europe/Moscow",
   "schedule": ["before 08:00 on monday"],
-  "minimumReleaseAge": "15 days",
+  "minimumReleaseAge": "10 days",
   "minimumReleaseAgeExcludeSecurityUpdates": true,
   "osvVulnerabilityAlerts": true,
   "postUpdateOptions": ["gomodTidy"],
