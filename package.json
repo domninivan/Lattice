@@ -27,13 +27,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.28.0",
-  "pnpm": {
-    "auditConfig": {
-      "ignoreCves": [
-        "CVE-2026-145164",
-        "CVE-2026-145165"
-      ]
-    }
-  }
+  "packageManager": "pnpm@12.28.0"
 }
