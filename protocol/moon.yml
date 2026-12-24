@@ -9,3 +9,19 @@ tasks:
       - 'openapi.yaml'
       - '/tools/go.mod'
       - '/tools/go.sum'
+
+  codegen:
+    deps:
+      - 'lint'
+    script: |
+      cd $workspaceRoot/tools && go tool oapi-codegen -config $workspaceRoot/protocol/oapi-codegen.yaml $workspaceRoot/protocol/openapi.yaml
+      cd $workspaceRoot/protocol && pnpm exec openapi-ts
+    inputs:
+      - 'openapi.yaml'
+      - 'oapi-codegen.yaml'
+      - 'openapi-ts.config.ts'
+      - '/tools/go.mod'
+      - '/tools/go.sum'
+    outputs:
+      - '/server/internal/api/gen/api.gen.go'
+      - '/packages/client-core/src/api/gen'

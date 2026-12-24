@@ -19,12 +19,14 @@ tags:
     description: Service-level endpoints.
   - name: rooms
     description: Rooms are the top-level collaboration unit in Lattice.
+
 paths:
   /health:
     get:
       tags: [system]
       operationId: getHealth
       summary: Server liveness probe
+      description: Returns current server health status and implemented API contract version.
       responses:
         '200':
           description: Server is alive
@@ -32,15 +34,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthStatus'
-        '4XX':
-          $ref: '#/components/responses/ClientError'
         '500':
           $ref: '#/components/responses/ServerError'
+
   /rooms:
     get:
       tags: [rooms]
       operationId: listRooms
       summary: List available rooms
+      description: Returns all rooms accessible to the client in creation order.
       responses:
         '200':
           description: Current rooms in creation order
@@ -50,14 +52,15 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Room'
-        '4XX':
+        '400':
           $ref: '#/components/responses/ClientError'
         '500':
           $ref: '#/components/responses/ServerError'
+
 components:
   responses:
     ClientError:
-      description: Malformed request
+      description: Malformed request or invalid parameters
       content:
         application/json:
           schema:
@@ -68,42 +71,67 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+
   schemas:
     HealthStatus:
       type: object
+      description: Liveness probe payload.
       required: [status, version]
       properties:
         status:
           type: string
+          description: Current service health state.
           enum: [ok]
+          example: ok
         version:
           type: string
           description: Contract version the server implements.
+          example: 0.2.0
+
     Room:
       type: object
+      description: Top-level collaboration unit in Lattice.
       required: [id, name]
       properties:
         id:
           type: string
           format: uuid
+          description: Unique room identifier.
+          example: 550e8400-e29b-41d4-a716-446655440000
         name:
           type: string
+          description: Human-readable room name.
           minLength: 1
           maxLength: 64
+          example: general
         topic:
           type: string
+          description: Optional short description of the room purpose.
           maxLength: 256
+          example: Main workspace discussion
         memberCount:
           type: integer
+          description: Total number of members currently in the room.
           minimum: 0
+          example: 12
+
     Error:
       type: object
+      description: Standard machine- and human-readable error payload.
       required: [code, message]
       properties:
         code:
           type: string
           description: Stable machine-readable error code.
+          example: invalid_request
         message:
           type: string
-          description: Human-readable description, safe to show.
-        details: {}
+          description: Human-readable description, safe to show in UI.
+          example: Request body validation failed.
+        details:
+          type: object
+          description: Optional structured context or field-level validation errors.
+          additionalProperties: true
+          example:
+            field: name
+            reason: must not be empty
