@@ -29,7 +29,7 @@ tasks:
       - '^:build'
 
   build:
-    command: ['expo', 'export']
+    command: ['expo', 'export', '--platform', 'android', '--platform', 'ios']
     toolchain: 'javascript'
     deps:
       - '^:build'
