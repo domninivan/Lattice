@@ -27,6 +27,12 @@ tasks:
     deps:
       - '^:build'
       - 'web:build'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+      - file: '.env'
+        optional: true
+      - '$DESKTOP_*'
     outputs: ['out/']
 
   typecheck:

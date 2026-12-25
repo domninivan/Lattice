@@ -14,6 +14,11 @@ fileGroups:
     - 'src/**/*'
     - 'components/**/*'
     - 'lib/**/*'
+  configs:
+    - 'app.json'
+    - 'package.json'
+    - 'tsconfig.json'
+    - '/tsconfig.base.json'
 
 tasks:
   dev:
@@ -22,3 +27,16 @@ tasks:
     preset: 'server'
     deps:
       - '^:build'
+
+  build:
+    command: ['expo', 'export']
+    toolchain: 'javascript'
+    deps:
+      - '^:build'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+      - file: '.env'
+        optional: true
+      - '$EXPO_PUBLIC_*'
+    outputs: ['dist/']
