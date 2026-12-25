@@ -112,20 +112,14 @@ jobs:
               --metrics=off \
               --error
 
-  security-and-build:
-    name: Security & Build
+  contract:
+    name: Contract Integrity
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Setup proto and toolchains
-        uses: moonrepo/setup-toolchain@v0
+      - uses: actions/checkout@v7
+      - uses: moonrepo/setup-toolchain@v0
         with:
           auto-install: true
-
       - name: Cache Go modules and build cache
         uses: actions/cache@v4
         with:
@@ -135,32 +129,52 @@ jobs:
           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-go-
-
-      - name: Install JS dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check code formatting
-        run: moon ci :format-check
-
+      - run: pnpm install --frozen-lockfile
+      - name: Lint contract (vacuum)
+        run: moon run protocol:lint
       - name: Verify generated code is up to date
         run: |
           moon run protocol:codegen
-          if ! git diff --exit-code -- server/internal/api/gen packages/client-core/src/api/gen; then
+          if [ -n "$(git status --porcelain -- server/internal/api/gen packages/client-core/src/api/gen)" ]; then
             echo "::error::Contract and generated code are out of sync."
-            echo "::error::Run 'moon run protocol:codegen', commit the changed gen files, and push again."
+            git status --short -- server/internal/api/gen packages/client-core/src/api/gen
             exit 1
           fi
 
-      - name: Audit JS dependencies (block on high/critical)
-        run: pnpm audit --audit-level=high
-
-      - name: Check JS dependencies (warn on moderate/low)
-        continue-on-error: true
+  security:
+    name: Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: moonrepo/setup-toolchain@v0
+        with:
+          auto-install: true
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - continue-on-error: true
         run: pnpm audit --audit-level=low
-
       - name: Audit Go dependencies with govulncheck
         working-directory: server
         run: go tool govulncheck ./...
 
-      - name: Run moon CI
-        run: moon ci
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: moonrepo/setup-toolchain@v0
+        with:
+          auto-install: true
+      - name: Cache Go modules and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+      - run: pnpm install --frozen-lockfile
+      - run: moon ci
