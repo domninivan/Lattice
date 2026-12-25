@@ -12,6 +12,7 @@
     "format:check": "moon run :format-check"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "^0.99.0",
     "@tanstack/eslint-plugin-query": "^5.108.7",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-zod": "^5.5.0",

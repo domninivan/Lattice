@@ -1,0 +1,23 @@
+language: 'unknown'
+
+fileGroups:
+  sources:
+    - 'scripts/**/*.mjs'
+    - '**/*.go'
+    - 'go.mod'
+    - 'go.sum'
+    - '!bruno/**'
+
+tasks:
+  sync-env:
+    toolchain: 'javascript'
+    preset: 'utility'
+    command: ['node', 'scripts/sync-env.mjs']
+    inputs:
+      - 'scripts/sync-env.mjs'
+      - '/.env.example'
+      - file: '/.env'
+        optional: true
+    options:
+      cache: false
+      runFromWorkspaceRoot: false
