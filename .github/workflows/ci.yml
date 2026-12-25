@@ -142,6 +142,15 @@ jobs:
       - name: Check code formatting
         run: moon ci :format-check
 
+      - name: Verify generated code is up to date
+        run: |
+          moon run protocol:codegen
+          if ! git diff --exit-code -- server/internal/api/gen packages/client-core/src/api/gen; then
+            echo "::error::Contract and generated code are out of sync."
+            echo "::error::Run 'moon run protocol:codegen', commit the changed gen files, and push again."
+            exit 1
+          fi
+
       - name: Audit JS dependencies (block on high/critical)
         run: pnpm audit --audit-level=high
 
