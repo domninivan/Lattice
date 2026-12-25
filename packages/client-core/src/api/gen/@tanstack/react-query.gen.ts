@@ -4,105 +4,77 @@ import { queryOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
 import { getHealth, listRooms, type Options } from '../sdk.gen';
-
-import type {
-  GetHealthData,
-  GetHealthError,
-  GetHealthResponse,
-  ListRoomsData,
-  ListRoomsError,
-  ListRoomsResponse,
-} from '../types.gen';
+import type { GetHealthData, GetHealthError, GetHealthResponse, ListRoomsData, ListRoomsError, ListRoomsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
-  Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
-    _id: string;
-    _infinite?: boolean;
-    tags?: ReadonlyArray<string>;
-  },
+    Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
+        _id: string;
+        _infinite?: boolean;
+        tags?: ReadonlyArray<string>;
+    }
 ];
 
-const createQueryKey = <TOptions extends Options>(
-  id: string,
-  options?: TOptions,
-  infinite?: boolean,
-  tags?: ReadonlyArray<string>
-): [QueryKey<TOptions>[0]] => {
-  const params: QueryKey<TOptions>[0] = {
-    _id: id,
-    baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl,
-  } as QueryKey<TOptions>[0];
-  if (infinite) {
-    params._infinite = infinite;
-  }
-  if (tags) {
-    params.tags = tags;
-  }
-  if (options?.body) {
-    params.body = options.body;
-  }
-  if (options?.headers) {
-    params.headers = options.headers;
-  }
-  if (options?.path) {
-    params.path = options.path;
-  }
-  if (options?.query) {
-    params.query = options.query;
-  }
-  return [params];
+const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions, infinite?: boolean, tags?: ReadonlyArray<string>): [
+    QueryKey<TOptions>[0]
+] => {
+    const params: QueryKey<TOptions>[0] = { _id: id, baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl } as QueryKey<TOptions>[0];
+    if (infinite) {
+        params._infinite = infinite;
+    }
+    if (tags) {
+        params.tags = tags;
+    }
+    if (options?.body) {
+        params.body = options.body;
+    }
+    if (options?.headers) {
+        params.headers = options.headers;
+    }
+    if (options?.path) {
+        params.path = options.path;
+    }
+    if (options?.query) {
+        params.query = options.query;
+    }
+    return [params];
 };
 
-export const getHealthQueryKey = (options?: Options<GetHealthData>) =>
-  createQueryKey('getHealth', options);
+export const getHealthQueryKey = (options?: Options<GetHealthData>) => createQueryKey('getHealth', options);
 
 /**
  * Server liveness probe
  *
  * Returns current server health status and implemented API contract version.
  */
-export const getHealthOptions = (options?: Options<GetHealthData>) =>
-  queryOptions<
-    GetHealthResponse,
-    GetHealthError,
-    GetHealthResponse,
-    ReturnType<typeof getHealthQueryKey>
-  >({
+export const getHealthOptions = (options?: Options<GetHealthData>) => queryOptions<GetHealthResponse, GetHealthError, GetHealthResponse, ReturnType<typeof getHealthQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-      const { data } = await getHealth({
-        ...options,
-        ...queryKey[0],
-        signal,
-        throwOnError: true,
-      });
-      return data;
+        const { data } = await getHealth({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
     },
-    queryKey: getHealthQueryKey(options),
-  });
+    queryKey: getHealthQueryKey(options)
+});
 
-export const listRoomsQueryKey = (options?: Options<ListRoomsData>) =>
-  createQueryKey('listRooms', options);
+export const listRoomsQueryKey = (options?: Options<ListRoomsData>) => createQueryKey('listRooms', options);
 
 /**
  * List available rooms
  *
  * Returns all rooms accessible to the client in creation order.
  */
-export const listRoomsOptions = (options?: Options<ListRoomsData>) =>
-  queryOptions<
-    ListRoomsResponse,
-    ListRoomsError,
-    ListRoomsResponse,
-    ReturnType<typeof listRoomsQueryKey>
-  >({
+export const listRoomsOptions = (options?: Options<ListRoomsData>) => queryOptions<ListRoomsResponse, ListRoomsError, ListRoomsResponse, ReturnType<typeof listRoomsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-      const { data } = await listRooms({
-        ...options,
-        ...queryKey[0],
-        signal,
-        throwOnError: true,
-      });
-      return data;
+        const { data } = await listRooms({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
     },
-    queryKey: listRoomsQueryKey(options),
-  });
+    queryKey: listRoomsQueryKey(options)
+});
