@@ -16,7 +16,8 @@ tasks:
     inputs:
       - 'scripts/sync-env.mjs'
       - '/.env.example'
-      - '/.env'
+      - file: '/.env'
+        optional: true
     options:
       cache: false
       runFromWorkspaceRoot: false
