@@ -19,6 +19,7 @@ tasks:
       - '!**/.expo/**'
       - '!**/.moon/**'
       - '!**/gen/**'
+      - '!**/bruno/**'
       - '!**/pnpm-lock.yaml'
       - '!**/*.tsbuildinfo'
       - '!uniwind-types.d.ts'
