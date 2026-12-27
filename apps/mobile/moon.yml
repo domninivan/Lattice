@@ -7,10 +7,18 @@ fileGroups:
     - 'App.tsx'
     - 'index.ts'
     - 'uniwind-env.d.ts'
+    - 'uniwind-types.d.ts'
     - 'global.css'
+    - 'metro.config.js'
+    - 'babel.config.js'
     - 'src/**/*'
     - 'components/**/*'
     - 'lib/**/*'
+  configs:
+    - 'app.json'
+    - 'package.json'
+    - 'tsconfig.json'
+    - '/tsconfig.base.json'
 
 tasks:
   dev:
@@ -19,3 +27,16 @@ tasks:
     preset: 'server'
     deps:
       - '^:build'
+
+  build:
+    command: ['expo', 'export', '--platform', 'android', '--platform', 'ios']
+    toolchain: 'javascript'
+    deps:
+      - '^:build'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+      - file: '.env'
+        optional: true
+      - '$EXPO_PUBLIC_*'
+    outputs: ['dist/']

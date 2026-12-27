@@ -6,9 +6,14 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: read
+  security-events: write
 
 jobs:
   dependency-review:
@@ -53,37 +58,125 @@ jobs:
             pkg:golang/golang.org/x/net,
             pkg:golang/golang.org/x/text,
             pkg:golang/golang.org/x/crypto
-
-  security-and-build:
-    name: Security & Build
+  semgrep:
+    name: Semgrep SAST
     runs-on: ubuntu-latest
+    if: github.actor != 'renovate[bot]'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Setup proto and toolchains
-        uses: moonrepo/setup-toolchain@v0
+      - name: Cache Semgrep rules
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/.semgrep
+          key: semgrep-rules-${{ hashFiles('.github/workflows/ci.yml') }}
+      - name: Run Semgrep (All findings & SARIF)
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            -v "${{ runner.temp }}/.semgrep:/root/.semgrep" \
+            --workdir /src \
+            semgrep/semgrep \
+            semgrep scan \
+              --config p/golang \
+              --config p/typescript \
+              --config p/react \
+              --config p/owasp-top-ten \
+              --sarif-output=semgrep.sarif \
+              --metrics=off \
+              --error
+
+      - name: Upload SARIF to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+      - name: Enforce blocking on ERROR severity
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            -v "${{ runner.temp }}/.semgrep:/root/.semgrep" \
+            --workdir /src \
+            semgrep/semgrep \
+            semgrep scan \
+              --config p/golang \
+              --config p/typescript \
+              --config p/react \
+              --config p/owasp-top-ten \
+              --severity ERROR \
+              --metrics=off \
+              --error
+
+  contract:
+    name: Contract Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: moonrepo/setup-toolchain@v0
         with:
           auto-install: true
+      - name: Cache Go modules and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+      - run: pnpm install --frozen-lockfile
+      - name: Lint contract (vacuum)
+        run: moon run protocol:lint
+      - name: Verify generated code is up to date
+        run: |
+          moon run protocol:codegen
+          if [ -n "$(git status --porcelain -- server/internal/api/gen packages/client-core/src/api/gen)" ]; then
+            echo "::error::Contract and generated code are out of sync."
+            git status --short -- server/internal/api/gen packages/client-core/src/api/gen
+            exit 1
+          fi
 
-      - name: Install JS dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check code formatting
-        run: moon ci :format-check
-
-      - name: Audit JS dependencies (block on high/critical)
-        run: pnpm audit --audit-level=high
-
-      - name: Check JS dependencies (warn on moderate/low)
-        continue-on-error: true
+  security:
+    name: Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: moonrepo/setup-toolchain@v0
+        with:
+          auto-install: true
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - continue-on-error: true
         run: pnpm audit --audit-level=low
-
       - name: Audit Go dependencies with govulncheck
         working-directory: server
         run: go tool govulncheck ./...
 
-      - name: Run moon CI
-        run: moon ci
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: moonrepo/setup-toolchain@v0
+        with:
+          auto-install: true
+      - name: Cache Go modules and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+      - run: pnpm install --frozen-lockfile
+      - run: moon ci

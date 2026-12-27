@@ -3,6 +3,9 @@ stack: 'frontend'
 layer: 'application'
 
 fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'electron.vite.config.ts'
   configs:
     - 'tsconfig.json'
     - 'tsconfig.node.json'
@@ -24,6 +27,12 @@ tasks:
     deps:
       - '^:build'
       - 'web:build'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+      - file: '.env'
+        optional: true
+      - '$DESKTOP_*'
     outputs: ['out/']
 
   typecheck:

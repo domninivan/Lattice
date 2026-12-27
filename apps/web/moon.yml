@@ -2,10 +2,26 @@ language: 'typescript'
 stack: 'frontend'
 layer: 'application'
 
+fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'index.html'
+  configs:
+    - 'package.json'
+    - 'tsconfig.json'
+    - 'vite.config.ts'
+    - '/tsconfig.base.json'
+
 tasks:
   build:
     command: ['vite', 'build']
     toolchain: 'javascript'
     deps:
       - '^:build'
+    inputs:
+      - '@group(sources)'
+      - '@group(configs)'
+      - file: '.env'
+        optional: true
+      - '$VITE_*'
     outputs: ['dist/']

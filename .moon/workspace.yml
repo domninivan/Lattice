@@ -7,6 +7,7 @@ projects:
   - 'protocol'
   - 'packages/*'
   - 'apps/*'
+  - 'tools'
 # Configures the version control system (VCS). Also known as
 # source code management (SCM).
 vcs:

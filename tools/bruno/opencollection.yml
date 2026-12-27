@@ -1,0 +1,6 @@
+opencollection: 1.0.0
+info:
+  name: Lattice API
+extensions:
+  bruno:
+    defaultEnvironment: Local

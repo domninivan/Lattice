@@ -1,2 +1,30 @@
-layer: 'configuration'
-language: 'javascript'
+language: 'unknown'
+layer: 'library'
+
+tasks:
+  lint:
+    toolchain: 'go'
+    script: 'cd $workspaceRoot/tools && go tool vacuum lint -d $workspaceRoot/protocol/openapi.yaml'
+    inputs:
+      - 'openapi.yaml'
+      - '/tools/go.mod'
+      - '/tools/go.sum'
+
+  codegen:
+    toolchain: ['go', 'javascript']
+    deps:
+      - 'lint'
+    script: |
+      cd $workspaceRoot/tools && go tool oapi-codegen -config $workspaceRoot/protocol/oapi-codegen.yaml $workspaceRoot/protocol/openapi.yaml
+      cd $workspaceRoot/protocol && pnpm exec openapi-ts
+    inputs:
+      - 'openapi.yaml'
+      - 'oapi-codegen.yaml'
+      - 'openapi-ts.config.ts'
+      - 'package.json'
+      - '/pnpm-lock.yaml'
+      - '/tools/go.mod'
+      - '/tools/go.sum'
+    outputs:
+      - '/server/internal/api/gen/api.gen.go'
+      - '/packages/client-core/src/api/gen'

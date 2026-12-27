@@ -18,10 +18,12 @@
   },
   "ignorePatterns": [
     "**/dist/**",
+    "**/gen/**",
     "**/build/**",
     "**/out/**",
     "**/.expo/**",
     "**/.moon/**",
+    "**/bruno/**",
     "**/node_modules/**",
     "pnpm-lock.yaml",
     "**/*.tsbuildinfo",
