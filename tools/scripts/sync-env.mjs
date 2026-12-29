@@ -49,7 +49,7 @@ for (const [key, value] of parseEnv(readFileSync(rootEnvPath, 'utf8'))) {
 }
 
 const targets = [
-  { dir: 'server', keys: ['SERVER_PORT'] },
+  { dir: 'server', keys: ['SERVER_PORT', 'DATABASE_URL'] },
   { dir: 'apps/web', keys: ['VITE_API_URL'] },
   { dir: 'apps/desktop', keys: ['DESKTOP_WEB_URL'] },
   { dir: 'apps/mobile', keys: ['EXPO_PUBLIC_API_URL'] },
