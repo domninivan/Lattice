@@ -1,8 +1,10 @@
-import { name as coreName, useAppStore } from '@lattice/client-core';
+import { configureApiClient, name as coreName, useAppStore } from '@lattice/client-core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import './index.css';
+
+configureApiClient(import.meta.env.VITE_API_URL);
 
 function App() {
   const activeRoomId = useAppStore((s) => s.activeRoomId);

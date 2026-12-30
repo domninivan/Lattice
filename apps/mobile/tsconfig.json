@@ -3,6 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "jsx": "react-native",
+    "types": ["expo/types"],
     "lib": ["ES2023"],
     "paths": {
       "@/*": ["./*"],
