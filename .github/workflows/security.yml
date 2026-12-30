@@ -49,12 +49,14 @@ jobs:
             --config=osv-scanner.toml
             --lockfile=pnpm-lock.yaml
             --lockfile=tools/go.mod
+            --format=sarif
+            --output=osv-results.sarif
 
       - name: Upload SARIF to GitHub Security
-        if: always() && steps.osv.outputs.sarif != ''
+        if: always() && hashFiles('osv-results.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: ${{ steps.osv.outputs.sarif }}
+          sarif_file: osv-results.sarif
           category: osv-scanner
 
       - name: Fail if unignored vulnerabilities found
