@@ -35,17 +35,31 @@ permissions:
 
 jobs:
   osv-scan:
-    name: OSV-Scanner (pnpm)
+    name: OSV-Scanner (pnpm & tools)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Scan pnpm-lock.yaml
+      - name: Scan pnpm-lock.yaml and tools/go.mod
+        id: osv
+        continue-on-error: true
         uses: google/osv-scanner-action/osv-scanner-action@v2
         with:
           scan-args: |-
             --config=osv-scanner.toml
             --lockfile=pnpm-lock.yaml
+            --lockfile=tools/go.mod
+
+      - name: Upload SARIF to GitHub Security
+        if: always() && steps.osv.outputs.sarif != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ steps.osv.outputs.sarif }}
+          category: osv-scanner
+
+      - name: Fail if unignored vulnerabilities found
+        if: steps.osv.outcome == 'failure'
+        run: exit 1
 
   go-vulncheck:
     name: Go Reachability Gate (govulncheck)

@@ -27,7 +27,7 @@ jobs:
       - name: Scan dependency changes and licenses
         uses: actions/dependency-review-action@v5.0.1
         with:
-          fail-on-severity: high
+          vulnerability-check: false
           allow-licenses: >
             MIT,
             Apache-2.0,
