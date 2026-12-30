@@ -143,22 +143,6 @@ jobs:
             exit 1
           fi
 
-  security:
-    name: Dependency Audit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: moonrepo/setup-toolchain@v0
-        with:
-          auto-install: true
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level=high
-      - continue-on-error: true
-        run: pnpm audit --audit-level=low
-      - name: Audit Go dependencies with govulncheck
-        working-directory: server
-        run: go tool govulncheck ./...
-
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-latest
