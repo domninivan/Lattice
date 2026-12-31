@@ -58,6 +58,24 @@ jobs:
             --format=sarif
             --output=osv-results.sarif
 
+      - name: Check for stale entries in osv-scanner.toml
+        if: always()
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" ghcr.io/google/osv-scanner:v2.8.1 \
+            scan --lockfile=/src/pnpm-lock.yaml --lockfile=/src/tools/go.mod --format=json > /tmp/raw-osv.json || true
+          node -e '
+            const fs = require("fs");
+            const toml = fs.readFileSync("osv-scanner.toml", "utf8");
+            const raw = fs.readFileSync("/tmp/raw-osv.json", "utf8");
+            const configured = [...toml.matchAll(/^\s*id\s*=\s*"([^"]+)"/gm)].map(m => m[1]);
+            const stale = configured.filter(id => !raw.includes(id));
+            if (stale.length > 0) {
+              console.log(`::warning file=osv-scanner.toml::Stale vulnerability ignores found (can be removed): ${stale.join(", ")}`);
+            } else {
+              console.log("All entries in osv-scanner.toml are still active.");
+            }
+          '
+
       - name: Print vulnerability table
         if: steps.osv.outcome == 'failure'
         continue-on-error: true
