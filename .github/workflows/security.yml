@@ -58,12 +58,25 @@ jobs:
             --format=sarif
             --output=osv-results.sarif
 
+      - name: Print human-readable report on failure
+        if: steps.osv.outcome == 'failure'
+        continue-on-error: true
+        uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
+        with:
+          scan-args: |-
+            --config=osv-scanner.toml
+            --lockfile=pnpm-lock.yaml
+            --lockfile=tools/go.mod
+            --format=table
+
       - name: Upload SARIF to GitHub Security
         if: always() && hashFiles('osv-results.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: osv-results.sarif
           category: osv-scanner
+          ref: ${{ github.head_ref && format('refs/heads/{0}', github.head_ref) || github.ref }}
+          sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Fail if unignored vulnerabilities found
         if: steps.osv.outcome == 'failure'
