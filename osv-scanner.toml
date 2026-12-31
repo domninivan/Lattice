@@ -255,3 +255,31 @@ reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in pro
 id = "GHSA-x728-49rf-gm68"
 ignoreUntil = 2027-03-01
 reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+# ------------------------------------------------------------------------------
+# Recent dev/build tooling advisories (review in 30 days after Renovate updates)
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-2xrw-5p2q-h55j"
+ignoreUntil = 2027-02-01
+reason = "Dev-only codegen CLI (@hey-api/json-schema-ref-parser -> js-yaml@4.2.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-69rp-mmxg-f33g"
+ignoreUntil = 2027-02-01
+reason = "Dev-only linter (eslint -> minimatch@11.0.12 / @isaacs/nonrecursive-glob-match@1.1.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-x3pc-7mcg-p4r2"
+ignoreUntil = 2027-02-01
+reason = "Dev-only linter (eslint -> minimatch@11.0.12), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-25qv-j4h4-x525"
+ignoreUntil = 2027-02-01
+reason = "Dev-only mobile dev-server/CLI (@expo/cli & react-native -> ws@7.5.15 / 8.23.2), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-8862-65x6-997w"
+ignoreUntil = 2027-02-01
+reason = "Dev-only mobile dev-server/CLI (@expo/cli & react-native -> ws@7.5.15 / 8.23.2), not bundled in production."
