@@ -1,0 +1,285 @@
+# Single source of truth for accepted dependency risks in Lattice (pnpm-lock.yaml).
+# Docs: https://github.io
+# Review date for all dev/tooling suppressions below: 2027-03-01
+
+# ------------------------------------------------------------------------------
+# @hey-api/openapi-ts (code generator CLI, devDependency in root package.json)
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-ghv9-86vm-4v8m"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/shared -> cross-spawn@7.0.6), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-m6qr-m48x-3xhh"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/shared -> cross-spawn@7.0.6), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-w3gc-668g-rf8f"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/shared -> cross-spawn@7.0.6), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-2883-xcg3-v3hh"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/json-schema-ref-parser -> js-yaml@4.2.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-52cp-r559-cp3m"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/json-schema-ref-parser -> js-yaml@4.2.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-5p4m-2wfm-xmqj"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/json-schema-ref-parser -> js-yaml@4.2.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-rfgr-cjwv-66j6"
+ignoreUntil = 2027-03-01
+reason = "Dev-only codegen CLI (@hey-api/shared -> semver@7.8.4), not bundled in production."
+
+# ------------------------------------------------------------------------------
+# react-native-svg (lucide-react-native -> css-select -> css-what / domutils)
+# Static SVG selector parsing; no untrusted HTML/XML input at runtime.
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> css-what@6.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> css-what@6.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> css-what@6.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-03-01
+reason = "Transitive via lucide-react-native -> react-native-svg -> css-select -> domutils@3.2.2; parses bundled static SVG icons only."
+
+# ------------------------------------------------------------------------------
+# @expo/fingerprint & eslint (glob matching in local build/lint tools)
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/fingerprint -> minimatch@10.2.6), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/fingerprint -> minimatch@10.2.6), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-p9q2-3w37-w9wr"
+ignoreUntil = 2027-03-01
+reason = "Dev-only linter (eslint -> minimatch@11.0.12), not bundled in production."
+
+# ------------------------------------------------------------------------------
+# @expo/cli & @expo/code-signing-certificates -> node-forge@1.4.4
+# Local mobile dev server & certificate tooling only.
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-2c5r-wgj8-9fr5"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-2j99-9xr9-8qvj"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-3749-gxg9-4qm7"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-4f24-j528-49r3"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-4f2g-8g52-xpr2"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-6jp5-wpxx-g65c"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-6pgf-8pq2-6hv6"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-7748-3pxh-4r6r"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-7v6x-962f-pq9p"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-8vcw-c7rf-mfwq"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-9qhm-wq3j-j774"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-c2f4-jhh5-6jxf"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-c8g7-6j84-27x3"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-ch2x-r546-f75q"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-cr65-7wx4-q5vw"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-fmgx-xj44-xhxr"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-fx9c-v7fv-x2gr"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-g43v-85q5-vxpx"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-gf9w-p28v-g2cc"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-hvfg-x766-5wj9"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-j9p8-jr9h-jf4f"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-m29p-c7xq-xwj3"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-mvv2-m5qf-cfcc"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-q5xr-2c22-5qfr"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-v27q-xm59-5w47"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-v534-89xw-5wvm"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-w9q8-q27m-pgqx"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-wh4r-fjr5-fj52"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-x728-49rf-gm68"
+ignoreUntil = 2027-03-01
+reason = "Dev/build-only CLI (@expo/cli -> node-forge@1.4.4), not bundled in production."
+
+# ------------------------------------------------------------------------------
+# Recent dev/build tooling advisories (review in 30 days after Renovate updates)
+# ------------------------------------------------------------------------------
+[[IgnoredVulns]]
+id = "GHSA-2xrw-5p2q-h55j"
+ignoreUntil = 2027-02-01
+reason = "Dev-only codegen CLI (@hey-api/json-schema-ref-parser -> js-yaml@4.2.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-69rp-mmxg-f33g"
+ignoreUntil = 2027-02-01
+reason = "Dev-only linter (eslint -> minimatch@11.0.12 / @isaacs/nonrecursive-glob-match@1.1.0), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-x3pc-7mcg-p4r2"
+ignoreUntil = 2027-02-01
+reason = "Dev-only linter (eslint -> minimatch@11.0.12), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-25qv-j4h4-x525"
+ignoreUntil = 2027-02-01
+reason = "Dev-only mobile dev-server/CLI (@expo/cli & react-native -> ws@7.5.15 / 8.23.2), not bundled in production."
+
+[[IgnoredVulns]]
+id = "GHSA-8862-65x6-997w"
+ignoreUntil = 2027-02-01
+reason = "Dev-only mobile dev-server/CLI (@expo/cli & react-native -> ws@7.5.15 / 8.23.2), not bundled in production."

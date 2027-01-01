@@ -9,6 +9,7 @@ tool (
 
 require (
 	github.com/go-chi/chi/v5 v5.5.0
+	github.com/joho/godotenv v1.5.1
 	github.com/oapi-codegen/runtime v1.10.0
 )
 
@@ -20,7 +21,6 @@ require (
 	github.com/fatih/color v1.18.0 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect

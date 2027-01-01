@@ -1,8 +1,10 @@
-import { name as coreName, useAppStore } from '@lattice/client-core';
+import { configureApiClient, name as coreName, useAppStore } from '@lattice/client-core';
 import { Text, View } from 'react-native';
 
 import type { JSX } from 'react';
 import './global.css';
+
+configureApiClient(process.env.EXPO_PUBLIC_API_URL);
 
 export default function App(): JSX.Element {
   const activeRoomId = useAppStore((s) => s.activeRoomId);
