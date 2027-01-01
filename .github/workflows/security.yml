@@ -44,12 +44,12 @@ jobs:
     name: OSV-Scanner (pnpm & tools)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Scan pnpm-lock.yaml and tools/go.mod
         id: osv
         continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
+        uses: google/osv-scanner-action@fdde4934242abe4019a075c117e8a772aa41ba63 # v2.8.1
         with:
           scan-args: |-
             --config=osv-scanner.toml
@@ -79,7 +79,7 @@ jobs:
       - name: Print vulnerability table
         if: steps.osv.outcome == 'failure'
         continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
+        uses: google/osv-scanner-action@fdde4934242abe4019a075c117e8a772aa41ba63 # v2.8.1
         with:
           scan-args: |-
             --config=osv-scanner.toml
@@ -89,7 +89,7 @@ jobs:
 
       - name: Upload SARIF to GitHub Security
         if: always() && hashFiles('osv-results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2 # v4
         with:
           sarif_file: osv-results.sarif
           category: osv-scanner
@@ -104,16 +104,9 @@ jobs:
     name: Go Reachability Gate (govulncheck)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@c4aa12fe097d6e6170213db1e7dbe63ab1e23955 # v0
         with:
           auto-install: true
 
