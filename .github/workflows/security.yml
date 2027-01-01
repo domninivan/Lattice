@@ -61,8 +61,13 @@ jobs:
       - name: Check for stale entries in osv-scanner.toml
         if: always()
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" ghcr.io/google/osv-scanner:v2.8.1 \
-            scan --lockfile=/src/pnpm-lock.yaml --lockfile=/src/tools/go.mod --format=json > /tmp/raw-osv.json || true
+          mkdir -p /tmp/osv-raw
+          : > /tmp/osv-raw/no-config.toml
+          cp pnpm-lock.yaml tools/go.mod /tmp/osv-raw/
+          docker run --rm -v /tmp/osv-raw:/raw ghcr.io/google/osv-scanner:v2.8.1 \
+            scan --config=/raw/no-config.toml \
+              --lockfile=/raw/pnpm-lock.yaml --lockfile=/raw/tools/go.mod \
+              --format=json > /tmp/raw-osv.json || true
           node -e '
             const fs = require("fs");
             if (!fs.existsSync("/tmp/raw-osv.json")) {
