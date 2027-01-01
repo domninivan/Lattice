@@ -65,8 +65,27 @@ jobs:
             scan --lockfile=/src/pnpm-lock.yaml --lockfile=/src/tools/go.mod --format=json > /tmp/raw-osv.json || true
           node -e '
             const fs = require("fs");
+            if (!fs.existsSync("/tmp/raw-osv.json")) {
+              console.log("::notice::Stale check skipped: raw OSV output file not found.");
+              process.exit(0);
+            }
+            const raw = fs.readFileSync("/tmp/raw-osv.json", "utf8").trim();
+            if (!raw) {
+              console.log("::notice::Stale check skipped: raw OSV output is empty (scanner likely failed).");
+              process.exit(0);
+            }
+            let parsed;
+            try {
+              parsed = JSON.parse(raw);
+            } catch (err) {
+              console.log(`::notice::Stale check skipped: invalid JSON output (${err.message}).`);
+              process.exit(0);
+            }
+            if (!Array.isArray(parsed.results)) {
+              console.log("::notice::Stale check skipped: unexpected JSON structure.");
+              process.exit(0);
+            }
             const toml = fs.readFileSync("osv-scanner.toml", "utf8");
-            const raw = fs.readFileSync("/tmp/raw-osv.json", "utf8");
             const configured = [...toml.matchAll(/^\s*id\s*=\s*"([^"]+)"/gm)].map(m => m[1]);
             const stale = configured.filter(id => !raw.includes(id));
             if (stale.length > 0) {

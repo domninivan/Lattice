@@ -79,6 +79,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/.semgrep
           key: semgrep-rules-${{ hashFiles('.github/workflows/ci.yml') }}
+
       - name: Run Semgrep (All findings & SARIF)
         continue-on-error: true
         run: |
@@ -102,21 +103,31 @@ jobs:
         with:
           sarif_file: semgrep.sarif
           category: semgrep
+
       - name: Enforce blocking on ERROR severity
         run: |
-          docker run --rm \
-            -v "${{ github.workspace }}:/src" \
-            -v "${{ runner.temp }}/.semgrep:/root/.semgrep" \
-            --workdir /src \
-            semgrep/semgrep \
-            semgrep scan \
-              --config p/golang \
-              --config p/typescript \
-              --config p/react \
-              --config p/owasp-top-ten \
-              --severity ERROR \
-              --metrics=off \
-              --error
+          node -e '
+            const fs = require("fs");
+            if (!fs.existsSync("semgrep.sarif")) {
+              console.error("::error::semgrep.sarif was not generated.");
+              process.exit(1);
+            }
+            const sarif = JSON.parse(fs.readFileSync("semgrep.sarif", "utf8"));
+            const errors = (sarif.runs ?? [])
+              .flatMap(run => run.results ?? [])
+              .filter(res => res.level === "error");
+
+            if (errors.length > 0) {
+              for (const err of errors) {
+                const loc = err.locations?.[0]?.physicalLocation;
+                const file = loc?.artifactLocation?.uri ?? "unknown";
+                const line = loc?.region?.startLine ?? 1;
+                console.error(`::error file=${file},line=${line}::[${err.ruleId}] ${err.message?.text}`);
+              }
+              process.exit(1);
+            }
+            console.log("No ERROR-level Semgrep findings detected.");
+          '
 
   contract:
     name: Contract Integrity
